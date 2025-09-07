@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CD Collector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>CD Collector</h1>
+  </header>
+
+  <main>
+    <form id="cdForm">
+      <input type="text" id="title" placeholder="Titel CD" required />
+      <input type="text" id="artist" placeholder="Artiest" required />
+      <input type="number" id="year" placeholder="Jaar van uitgave" required />
+      <input type="file" id="cover" accept="image/*" />
+      <button type="button" id="addTrackBtn">➕ Voeg track toe</button>
+      <div id="tracksContainer"></div>
+      <button type="submit">💾 Opslaan</button>
+    </form>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="Zoek op titel, artiest of nummer..." />
+      <select id="filter">
+        <option value="">Sorteer op...</option>
+        <option value="title-asc">Titel A-Z</option>
+        <option value="title-desc">Titel Z-A</option>
+        <option value="artist-asc">Artiest A-Z</option>
+        <option value="artist-desc">Artiest Z-A</option>
+        <option value="year-asc">Jaar oplopend</option>
+        <option value="year-desc">Jaar aflopend</option>
+      </select>
+      <button id="randomBtn">🎲 Willekeurige CD</button>
+      <button id="libraryBtn" onclick="scrollToLibrary()">📚 Library</button>
+      <button id="backupBtn">💾 Back-up maken</button>
+      <button id="importBackupBtn">📂 Back-up importeren</button>
+      <input type="file" id="importBackup" accept=".json" style="display: none;" />
+    </div>
+
+    <section id="cdList"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
